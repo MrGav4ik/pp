@@ -5,16 +5,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 grades = np.random.randint(2, 6, 5)
-students = ["Student 1", "Student 2", "Student 3", "Student 4", "Student 5"]
-x_pos = np.arange(len(students))
-print(x_pos)
+students = [f"Student {i}" for i in range(1, 6)]
 
-
-fig, ax = plt.subplots()
-
-ax.bar(x_pos, grades)
-ax.set_xticks(grades, labels=students)
-ax.set_ylim(0, 5)
-ax.set_ylabel("Ocena")
+plt.bar(students, grades)
+plt.ylabel("Ocena")
+plt.title("Oceny studentów")
 
 plt.show()

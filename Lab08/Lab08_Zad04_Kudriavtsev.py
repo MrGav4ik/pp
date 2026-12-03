@@ -4,24 +4,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-count = {}
-
 t1 = np.random.randint(1, 7, 1000)
 t2 = np.random.randint(1, 7, 1000)
-
 t_sum = t1 + t2
 
-# print(np.sum(12 == t_sum))
+for s in range(2, 13):
+    print(f"Suma {s:2d}: {np.sum(t_sum == s)} razy")
 
-# for i in t_sum:
-#     count[i] = np.sum(i == t_sum)
+plt.hist(t_sum, bins=np.arange(1.5, 13.5, 1), edgecolor='black', alpha=0.7)
+plt.xlabel("Suma oczek")
+plt.ylabel("Liczba wystąpień")
+plt.title("Histogram sum 1000 rzutów dwiema kostkami")
+plt.xticks(range(2, 13))
 
-plt.hist(t_sum, bins=20, edgecolor='black', alpha=0.7)
-# plt.xlim(2, 12)
 plt.show()
-
-print(count.items())
-
-print(t1)
-print(t2)
-print(t_sum)
